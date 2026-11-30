@@ -1,13 +1,13 @@
 // Convierte una evaluación en texto plano (formato del chat) a un PDF con el estilo del sitio.
 //   node scripts/texto-a-pdf.mjs <evaluacion.txt> <salida.pdf> [marcas/<aliado>.json]
-// Sin marca usa marcas/peptigene.json. La marca cambia nombre, colores, médico
+// Sin marca usa marcas/marisol-rueda.json (la médica evaluadora); marcas/peptigene.json queda disponible. La marca cambia nombre, colores, médico
 // evaluador y pie de página (marca blanca para establecimientos aliados).
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const [entrada, salida, marcaArg] = process.argv.slice(2);
 if (!entrada || !salida) { console.error("Uso: node scripts/texto-a-pdf.mjs <evaluacion.txt> <salida.pdf> [marca.json]"); process.exit(1); }
-const marca = { ...JSON.parse(readFileSync(resolve("marcas/peptigene.json"), "utf8")), ...(marcaArg ? JSON.parse(readFileSync(resolve(marcaArg), "utf8")) : {}) };
+const marca = { ...JSON.parse(readFileSync(resolve("marcas/marisol-rueda.json"), "utf8")), ...(marcaArg ? JSON.parse(readFileSync(resolve(marcaArg), "utf8")) : {}) };
 const texto = readFileSync(resolve(entrada), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 

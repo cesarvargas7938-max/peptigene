@@ -164,7 +164,7 @@ El JSON tiene los mismos campos que el formulario (ver `respuestasVacias` en `li
 node scripts/texto-a-pdf.mjs informes/paciente.txt informes/paciente.pdf marcas/saida-millan.json
 ```
 
-Sin marca usa `marcas/peptigene.json`. Para un aliado nuevo, copiar `marcas/saida-millan.json` y cambiar los datos.
+Sin marca usa `marcas/marisol-rueda.json` (la médica evaluadora). `marcas/peptigene.json` queda disponible. Para un aliado nuevo, copiar `marcas/saida-millan.json` y cambiar los datos.
 
 **Versión independiente (un solo archivo)**: `node scripts/build-standalone.mjs` genera `dist/peptigene-evaluacion.html`, el evaluador completo (formulario, reglas, plan de estilo de vida y botón Descargar PDF) en un archivo que se abre con doble clic sin instalar nada. La plantilla está en `standalone/plantilla.html` y usa el mismo motor empaquetado con esbuild. También genera `dist/artifact.html`, la variante para publicar en claude.ai (sin impresión; muestra el informe dentro de la página).
 
