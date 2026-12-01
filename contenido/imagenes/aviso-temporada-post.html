@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--g50:#e6fcf1;--g100:#bef7dc;--g200:#d9fbeb;--g400:#34d399;--g500:#10b981;--g700:#047857;--g900:#064e3b;--g950:#022c22;--cream:#ffffff;--ink:#064e3b}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+  html,body{width:1080px;height:1080px;overflow:hidden;background:var(--cream)}
+  body{font-family:"Outfit",system-ui,sans-serif;color:var(--ink);position:relative}
+  .bg{position:absolute;inset:0;background:
+      radial-gradient(900px 600px at 110% -10%, var(--g100) 0%, transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, var(--g200) 0%, transparent 60%),
+      var(--cream)}
+  .ring{position:absolute;border-radius:50%;border:1.5px solid var(--g500);opacity:.18}
+  .r1{width:720px;height:720px;right:-260px;top:-260px}
+  .r2{width:420px;height:420px;left:-180px;bottom:-180px}
+  .wrap{position:relative;height:100%;padding:84px 92px;display:flex;flex-direction:column}
+  .logo{display:flex;align-items:center;gap:14px;color:var(--g900)}
+  .logo svg{height:52px;width:auto}
+  .logo span{font-family:"Fraunces",Georgia,serif;font-size:38px;font-weight:500;letter-spacing:-0.02em}
+  .tag{margin-top:60px;display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:var(--g50);color:var(--g700);font-size:22px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;width:max-content}
+  .tag i{width:10px;height:10px;border-radius:50%;background:var(--g500);display:inline-block}
+  h1{margin-top:26px;font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:84px;line-height:1.0;letter-spacing:-0.035em;color:var(--g900);font-variation-settings:"opsz" 144}
+  h1 em{font-style:normal;color:var(--g500)}
+  p.lead{margin-top:30px;font-size:30px;line-height:1.4;font-weight:300;color:#0b5a45;max-width:860px}
+  .card{margin-top:auto;background:var(--g900);color:var(--cream);border-radius:28px;padding:40px 44px;display:flex;align-items:center;gap:30px}
+  .card .ic{flex:0 0 72px;height:72px;border-radius:18px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center}
+  .card .ic svg{width:40px;height:40px}
+  .card b{display:block;font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:34px;letter-spacing:-0.02em;line-height:1.1}
+  .card span{display:block;margin-top:8px;font-size:24px;font-weight:300;color:var(--g100);line-height:1.35}
+  .foot{margin-top:34px;display:flex;justify-content:space-between;align-items:center;font-size:22px;color:var(--g700)}
+  .foot .wa{display:flex;align-items:center;gap:10px;font-weight:500}
+  .foot .wa svg{width:26px;height:26px}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="ring r1"></div><div class="ring r2"></div>
+<div class="wrap">
+  <div class="logo">
+    <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1.5"/><path d="M13 27V13h5.5c2.485 0 4.5 2.015 4.5 4.5S20.985 22 18.5 22H17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="27" cy="14" r="2" fill="currentColor"/></svg>
+    <span>Peptigene</span>
+  </div>
+
+  <div class="tag"><i></i> Aviso de temporada</div>
+  <h1>Esta época los envíos<br>pueden tardar <em>más</em>.</h1>
+  <p class="lead">Diciembre trae alta demanda en transportadoras y aduanas. Para que su pedido llegue a tiempo, le recomendamos hacerlo con anticipación.</p>
+
+  <div class="card">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 12"/></svg></div>
+    <div>
+      <b>Planee su pedido con anticipación</b>
+      <span>Escríbanos y le confirmamos el tiempo estimado de entrega para su ciudad antes de comprar.</span>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>Envíos a Colombia y Estados Unidos</div>
+    <div class="wa"><svg viewBox="0 0 24 24" fill="#10b981"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c1.7.7 2.3.8 3.1.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg> Escríbanos por WhatsApp</div>
+  </div>
+</div>
+</body>
+</html>
