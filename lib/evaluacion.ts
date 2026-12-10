@@ -559,6 +559,14 @@ const REGLAS_MEDICAMENTOS: ReglaMed[] = [
     detalle: "El retraso del vaciamiento gástrico puede alterar sus niveles. Requiere monitoreo.",
   },
   {
+    patron: /\b(empagliflozina|dapagliflozina|canagliflozina|jardiance|forxiga|invokana|xigduo|synjardy|glifloz)/,
+    nivel: "precaucion",
+    codigo: "MED_SGLT2",
+    titulo: "Usa inhibidor SGLT2 (empagliflozina, dapagliflozina o similar)",
+    detalle:
+      "Compatible y de uso frecuente junto con agonistas GLP-1, pero suma riesgo de deshidratación (elimina glucosa y agua por la orina) y, con vómito, ayuno o dieta muy baja en carbohidratos, de cetoacidosis aun con glucosa normal. Hidratación estricta, no bajar de 1 200 kcal ni de 100 g de carbohidratos, y suspenderlo los días de vómito o diarrea. Indica diabetes tipo 2 u otra indicación que el médico debe confirmar.",
+  },
+  {
     patron: PATRON_DIURETICO,
     nivel: "info",
     codigo: "MED_DIURETICO",
@@ -805,7 +813,8 @@ export function evaluar(r: Respuestas): Resultado {
   }
   if (r.vesicula === "si") {
     const det = normalizar(r.vesiculaDetalle);
-    const operado = /\b(colecistectomia|operad[oa]|extirpad[oa]|retirad[oa]|sin vesicula|ya no tengo)\b/.test(det);
+    const negado = /\b(no (me|se) (he|ha|han) operad|sin operar|no operad|aun tengo|todavia tengo|aun la tengo|todavia la tengo)/.test(det);
+    const operado = !negado && /\b(colecistectomia|operad[oa]|extirpad[oa]|retirad[oa]|sin vesicula|ya no tengo)\b/.test(det);
     h.push({
       nivel: operado ? "info" : "precaucion",
       codigo: operado ? "INFO_COLECISTECTOMIA" : "PR_VESICULA",

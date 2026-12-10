@@ -270,3 +270,16 @@ test("inmunosupresor es precaución y biotina es aviso de laboratorio", () => {
   assert.ok(c.includes("MED_INMUNOSUPRESOR"));
   assert.ok(c.includes("INFO_BIOTINA"));
 });
+
+test("vesícula con cálculos sin operar es precaución aunque el texto diga 'operado' negado", () => {
+  const res = evaluar({ ...base, vesicula: "si", vesiculaDetalle: "Tengo cálculos, no me he operado" });
+  assert.equal(res.veredicto, "REQUIERE_EVALUACION");
+  assert.ok(codigos(res).includes("PR_VESICULA"));
+  const op = evaluar({ ...base, vesicula: "si", vesiculaDetalle: "Me operaron hace 5 años" });
+  assert.ok(codigos(op).includes("INFO_COLECISTECTOMIA"));
+});
+
+test("inhibidor SGLT2 es precaución", () => {
+  const res = evaluar({ ...base, medicamentos: "Jardiance Duo" });
+  assert.ok(codigos(res).includes("MED_SGLT2"));
+});
