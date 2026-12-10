@@ -814,7 +814,7 @@ export function evaluar(r: Respuestas): Resultado {
   if (r.vesicula === "si") {
     const det = normalizar(r.vesiculaDetalle);
     const negado = /\b(no (me|se) (he|ha|han) operad|sin operar|no operad|aun tengo|todavia tengo|aun la tengo|todavia la tengo)/.test(det);
-    const operado = !negado && /\b(colecistectomia|operad[oa]|extirpad[oa]|retirad[oa]|sin vesicula|ya no tengo)\b/.test(det);
+    const operado = !negado && /\b(colecistectomia|operad[oa]|operaron|extirpad[oa]|extirparon|retirad[oa]|retiraron|sacaron|sin vesicula|ya no tengo)\b/.test(det);
     h.push({
       nivel: operado ? "info" : "precaucion",
       codigo: operado ? "INFO_COLECISTECTOMIA" : "PR_VESICULA",
