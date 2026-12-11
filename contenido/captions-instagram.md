@@ -180,7 +180,7 @@ Y el tercero, el que más daño hace, es manejar mal la dosis. Especialmente al 
 [ESCENA 6 · Primer plano fijo, sin gestos, pausa antes de hablar. Texto en pantalla: "El abuso hace daño. Lo bien manejado, no."]
 Si algo quiero que se lleve de este video, es esto: el abuso es lo que hace daño. Lo bien manejado, no.
 
-[ESCENA 7 · Plano medio con dolly lento. Mano al pecho, luego simula escribir en el celular. Sonrisa final. Texto en pantalla: "Escríbame y le oriento"]
-Si usted está evaluando dar este paso y quiere hacerlo bien desde el principio, escríbame. Con gusto le oriento, sin compromiso.
+[ESCENA 7 · Plano medio con dolly lento hasta plano medio corto. Mano al pecho, leve asentimiento. Sonrisa final, tranquila. Texto en pantalla: "Hágalo con criterio"]
+Si usted está evaluando dar este paso, hágalo con criterio desde el principio. Verifique, acompáñese y respete la dosis. Lo demás llega solo.
 
 > Cambios frente al original: "péptido" pasa a "compuesto" en pantalla, "comprar sin trazabilidad" pasa a "no poder verificar lo que usa", "automedicarse" pasa a "hacerlo solo", se quita "titulación". Se eliminan las escenas de experiencia personal, retatrutide, la lista de proveedor y "envíos".
