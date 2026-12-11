@@ -38,7 +38,7 @@
 | 5 | Plano medio, zoom in sutil | Enumera con tres dedos | "Firmeza · Textura · Luminosidad" |
 | 6 | Primer plano, cámara fija | Sin gestos, tono más bajo | "No es magia. Es apoyo." |
 | 7 | Plano medio corto, paneo corto | Palma al frente en "no es para todo el mundo" | "Evalúe su caso primero" |
-| 8 | Plano medio, dolly lento hasta plano medio corto | Simula escribir en el celular, sonrisa final | "Escríbame y le oriento" |
+| 8 | Plano medio, dolly lento hasta plano medio corto | Mano al pecho, leve asentimiento, sonrisa final | "Cuide la piel en el camino" |
 
 ---
 
@@ -68,8 +68,8 @@ Quiero ser claro: no es magia y no reemplaza nada. Es un apoyo. La alimentación
 [ESCENA 7 · Plano medio corto, paneo corto. Palma al frente en "no es para todo el mundo". Texto en pantalla: "Evalúe su caso primero"]
 Y como todo en este tema, no es para todo el mundo ni en cualquier dosis. Antes de empezar, su caso debe evaluarse. Y el producto debe venir con certificado de pureza y esterilidad. Sin eso, no empiece.
 
-[ESCENA 8 · Plano medio, dolly lento hasta plano medio corto. Simula escribir en el celular. Sonrisa final. Texto en pantalla: "Escríbame y le oriento"]
-Si está en un proceso de pérdida de peso y quiere cuidar su piel en el camino, escríbame. Con gusto le oriento sobre si este complemento tiene sentido para usted. Sin compromiso.
+[ESCENA 8 · Plano medio, dolly lento hasta plano medio corto. Mano al pecho, leve asentimiento. Sonrisa final, tranquila. Texto en pantalla: "Cuide la piel en el camino"]
+Si está en un proceso de pérdida de peso, no espere a terminar para pensar en la piel. Cuídela en el camino, con criterio y con acompañamiento. El resultado completo se nota en el espejo.
 ```
 
 ---
