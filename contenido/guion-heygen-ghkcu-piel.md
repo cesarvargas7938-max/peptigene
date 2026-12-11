@@ -1,113 +1,87 @@
 # Guion HeyGen · GHK-Cu como complemento en pérdida de peso
 
-> Serie "Hablemos de péptidos" · Video 2
-> Duración objetivo: 90 a 110 segundos. Formato 9:16.
-> Cumple normas orgánicas de TikTok e Instagram: sin promesas de resultado, sin cifras de peso,
-> sin "cura" ni "tratamiento", sin vía de aplicación, sin venta ni envíos, sin nombres de otros compuestos.
-> El diálogo habla desde experiencia personal ("en mi caso") y usa "apoya", "ayuda", "se asocia".
+> Serie "Hablemos de péptidos" · Video 2 · Formato conversación (respuesta a un mensaje)
+> Duración: 80 a 100 segundos. Formato 9:16.
+> Cumple normas orgánicas de TikTok e Instagram.
 
 ---
 
-## 1. CONFIGURACIÓN EN HEYGEN (paso a paso)
+## 1. CONFIGURACIÓN EN HEYGEN
 
-1. Abra **Explicador Experto** (la plantilla de la captura).
+1. Abrir la plantilla **Explicador Experto**.
 2. **Avatar:** Andres Vargas. **Voz:** Andres Vargas.
-3. **Cambiar aspecto:** camiseta deportiva negra ajustada, manga corta, sin logos. Misma que el video 1 para que la serie sea consistente.
-4. **Detalles del video:** pegue el bloque completo de la sección 3 tal cual, con los corchetes. No lo edite ahí, edítelo aquí y vuelva a pegar.
-5. **Opciones:**
-   - Duración: Automático.
-   - Formato: 9:16 (vertical).
-   - Seedance: Activado.
-   - Subtítulos: Activado.
-6. Clic en **Continuar**. En la pantalla de escenas, revise que HeyGen haya separado 8 escenas. Si juntó dos, divídalas en el punto donde empieza el siguiente corchete.
-7. En cada escena, confirme que el **texto en pantalla** coincida con lo indicado entre corchetes. Si HeyGen no lo generó, agréguelo manualmente con la herramienta de texto, fuente sans, blanco con fondo oscuro, parte inferior central.
-8. **Fondo:** oficina moderna minimalista con luz natural lateral. Mismo del video 1.
-9. **Música:** ninguna o ambiente muy bajo.
-10. Exporte en 1080 × 1920. Si va a YouTube, exporte también 16:9.
+3. **Cambiar aspecto:** camiseta deportiva negra ajustada, manga corta, sin logos.
+4. **Detalles del video:** pegar el bloque completo de la sección 2 tal cual, con corchetes.
+5. **Opciones:** Duración Automático · Formato 9:16 · Seedance Activado · Subtítulos Activado.
+6. **Continuar.** Verificar que HeyGen haya creado 7 escenas. Si unió dos, dividirlas donde empieza el siguiente corchete.
+7. En cada escena, confirmar el **texto en pantalla**. Si no lo generó, agregarlo manualmente: fuente sans, blanco sobre fondo oscuro, parte inferior central.
+8. **Fondo:** oficina moderna minimalista con luz natural lateral. **Música:** ninguna.
+9. **Exportar:** 1080 × 1920.
 
 ---
 
-## 2. ESCENAS (guía de producción)
+## 2. TEXTO PARA PEGAR EN "DETALLES DEL VIDEO"
 
-| # | Cámara | Acción del avatar | Texto en pantalla |
+```
+[ESTILO GENERAL: Avatar con camiseta deportiva negra ajustada. Oficina moderna con luz natural. Tono de conversación, como respondiendo a un mensaje que acaba de recibir. Subtítulos activados. Sin música.]
+
+[ESCENA 1 · Primer plano. El avatar mira el celular, levanta la vista a cámara. Texto en pantalla: "Ya bajé 12 kilos… ¿y la piel?"]
+Hoy me llegó este mensaje: "Ya bajé doce kilos, estoy feliz, pero la piel de la cara y los brazos se me ve caída. ¿Qué hago?". Y es la pregunta que más recibo. Así que se la respondo aquí.
+
+[ESCENA 2 · Plano medio, cámara fija. Habla con las manos abiertas, explicando. Texto en pantalla: "No es la grasa. Es el colágeno."]
+Lo primero que hay que entender es que su piel no está mal por la grasa que perdió. Está así porque, junto con la grasa, se fue parte del colágeno y de los nutrientes que la sostenían. El cuerpo bajó rápido y la piel no alcanzó a reorganizarse.
+
+[ESCENA 3 · Plano medio corto, zoom in lento. Levanta el índice. Texto en pantalla: "Primero lo básico"]
+Lo segundo: antes de cualquier péptido, lo básico. Proteína suficiente, entrenamiento de fuerza e hidratación. Sin eso, nada de lo que le diga después va a funcionar.
+
+[ESCENA 4 · Plano americano, el avatar camina despacio hacia cámara. Texto en pantalla: "GHK-Cu, el péptido de cobre"]
+Y lo tercero es donde entra GHK-Cu. Es un péptido de cobre que el cuerpo produce por sí mismo y que va bajando con los años. Se asocia con la producción de colágeno y con la reparación de la piel. Yo lo uso como complemento, con acompañamiento, y en mi caso fue lo que hizo que la piel acompañara el cambio.
+
+[ESCENA 5 · Plano medio corto, cámara fija. Toca la mejilla, luego el antebrazo, luego el abdomen. Texto en pantalla: "Rostro · Brazos · Abdomen"]
+Lo que se ve es firmeza y textura. En la cara, en los brazos, en el abdomen. No de un día para otro, pero sí de forma constante, semana a semana.
+
+[ESCENA 6 · Primer plano, cámara fija, sin gestos. Texto en pantalla: "Con criterio, siempre"]
+Ahora, una advertencia. No es para todo el mundo, no es en cualquier dosis y no es con cualquier producto. Su caso se evalúa primero, y el producto tiene que venir con certificado de pureza y esterilidad. Si no, no empiece.
+
+[ESCENA 7 · Plano medio, dolly lento. Vuelve a mirar el celular, sonríe, mira a cámara. Texto en pantalla: "La piel también cuenta"]
+Así que a la persona que me escribió, y a usted si está en lo mismo: felicitaciones por los kilos. Ahora cuide la piel con la misma disciplina. El resultado completo es el que se ve en el espejo.
+```
+
+---
+
+## 3. ESCENAS (guía rápida)
+
+| # | Cámara | Acción | Texto en pantalla |
 |---|---|---|---|
-| 1 | Plano medio corto, zoom in lento | Mirada directa, levanta la mano abierta en "algo que nadie le dice" | "Lo que nadie le dice al bajar de peso" |
-| 2 | Plano medio, cámara fija | Toca suavemente la mejilla, luego el antebrazo | "Se pierde grasa… y también colágeno" |
-| 3 | Plano americano, dolly lateral lento, el avatar camina | Gesto de "soltar" con las manos abiertas hacia abajo | "Piel menos firme · menos elasticidad" |
-| 4 | Plano medio corto, cámara fija | Mano al pecho en "en mi caso" | "GHK-Cu" |
-| 5 | Plano medio, zoom in sutil | Enumera con tres dedos | "Firmeza · Textura · Luminosidad" |
-| 6 | Primer plano, cámara fija | Sin gestos, tono más bajo | "No es magia. Es apoyo." |
-| 7 | Plano medio corto, paneo corto | Palma al frente en "no es para todo el mundo" | "Evalúe su caso primero" |
-| 8 | Plano medio, dolly lento hasta plano medio corto | Mano al pecho, leve asentimiento, sonrisa final | "Cuide la piel en el camino" |
-
----
-
-## 3. TEXTO PARA PEGAR EN "DETALLES DEL VIDEO"
-
-```
-[ESTILO GENERAL: Avatar con camiseta deportiva negra ajustada, físico atlético. Oficina moderna minimalista con luz natural lateral. Tono experto y cercano. Un gesto por idea. Subtítulos con palabras clave resaltadas. Sin música o ambiente muy bajo.]
-
-[ESCENA 1 · Plano medio corto, zoom in lento. Mirada directa a cámara. Mano abierta en "algo que nadie le dice". Texto en pantalla: "Lo que nadie le dice al bajar de peso"]
-Si usted está bajando de peso, hay algo que casi nadie le dice. Y es que no solo se pierde grasa.
-
-[ESCENA 2 · Plano medio, cámara fija. Toca suavemente la mejilla y luego el antebrazo. Texto en pantalla: "Se pierde grasa… y también colágeno"]
-Cuando el cuerpo baja de peso rápido, con cualquier método, también pierde colágeno y otros nutrientes que sostienen la piel. Por eso muchas personas logran su objetivo y, al mirarse al espejo, sienten que la piel no acompañó el cambio.
-
-[ESCENA 3 · Plano americano, dolly lateral lento, el avatar camina despacio. Gesto de "soltar" con las manos abiertas hacia abajo. Texto en pantalla: "Piel menos firme · menos elasticidad"]
-Se nota en el rostro, en los brazos, en el abdomen. La piel pierde firmeza y elasticidad, y lo que debería ser una buena noticia termina generando inseguridad.
-
-[ESCENA 4 · Plano medio corto, cámara fija. Mano al pecho en "en mi caso". Texto en pantalla: "GHK-Cu"]
-Ahí es donde entra un péptido del que le quiero hablar hoy: GHK-Cu. Es un péptido de cobre que el cuerpo produce de forma natural y que disminuye con la edad. En mi caso, lo he usado como complemento, con acompañamiento profesional, y la diferencia en la piel fue evidente.
-
-[ESCENA 5 · Plano medio, zoom in sutil. Enumera con tres dedos. Texto en pantalla: "Firmeza · Textura · Luminosidad"]
-Se asocia con la producción de colágeno y con la recuperación de la piel. En mi experiencia, eso se tradujo en más firmeza, mejor textura y más luminosidad. Y cuando se baja de peso, ayuda a que ese proceso se note mucho menos.
-
-[ESCENA 6 · Primer plano, cámara fija. Sin gestos, tono más bajo. Texto en pantalla: "No es magia. Es apoyo."]
-Quiero ser claro: no es magia y no reemplaza nada. Es un apoyo. La alimentación, el entrenamiento de fuerza y la hidratación siguen siendo la base. GHK-Cu lo que hace es ayudar a que el cuerpo recupere lo que perdió en el camino.
-
-[ESCENA 7 · Plano medio corto, paneo corto. Palma al frente en "no es para todo el mundo". Texto en pantalla: "Evalúe su caso primero"]
-Y como todo en este tema, no es para todo el mundo ni en cualquier dosis. Antes de empezar, su caso debe evaluarse. Y el producto debe venir con certificado de pureza y esterilidad. Sin eso, no empiece.
-
-[ESCENA 8 · Plano medio, dolly lento hasta plano medio corto. Mano al pecho, leve asentimiento. Sonrisa final, tranquila. Texto en pantalla: "Cuide la piel en el camino"]
-Si está en un proceso de pérdida de peso, no espere a terminar para pensar en la piel. Cuídela en el camino, con criterio y con acompañamiento. El resultado completo se nota en el espejo.
-```
+| 1 | Primer plano | Mira el celular, levanta la vista | "Ya bajé 12 kilos… ¿y la piel?" |
+| 2 | Plano medio fijo | Manos abiertas, explicando | "No es la grasa. Es el colágeno." |
+| 3 | Plano medio corto, zoom in | Índice en alto | "Primero lo básico" |
+| 4 | Plano americano, camina a cámara | Paso seguro | "GHK-Cu, el péptido de cobre" |
+| 5 | Plano medio corto fijo | Toca mejilla, antebrazo, abdomen | "Rostro · Brazos · Abdomen" |
+| 6 | Primer plano fijo | Sin gestos | "Con criterio, siempre" |
+| 7 | Plano medio, dolly lento | Mira el celular, sonríe, mira a cámara | "La piel también cuenta" |
 
 ---
 
 ## 4. CAPTIONS
 
-### Instagram (orgánico)
+**Instagram**
+Me escribieron: "ya bajé, ¿y ahora qué hago con la piel?". Es la pregunta que más recibo, así que la respondí en video. Lo básico primero, y después un complemento que en mi caso marcó la diferencia.
 
-Bajar de peso es una gran noticia. Que la piel no acompañe el cambio, no tanto.
+#ghkcu #peptidos #piel #colageno #perdidadepeso #bienestar #saludpreventiva #colombia
 
-Este video lo grabé porque me lo preguntan constantemente: "ya bajé, ¿y ahora qué hago con la piel?". La respuesta empieza por entender qué se pierde en el camino y cómo ayudar al cuerpo a recuperarlo.
-
-Hablo de GHK-Cu desde mi experiencia personal, como complemento, nunca como reemplazo de lo básico.
-
-Si está en ese proceso y quiere orientación, escríbame.
-
-#ghkcu #peptidos #piel #colageno #perdidadepeso #bienestar #saludpreventiva #longevidad #colombia
-
-### TikTok (orgánico)
-
-Bajó de peso y la piel no acompañó el cambio. Le explico qué se pierde en el camino y cómo ayudar al cuerpo a recuperarlo, desde mi experiencia. Escríbame si quiere orientación.
+**TikTok**
+"Ya bajé 12 kilos, ¿y la piel?". La pregunta que más me llega, respondida en un minuto.
 
 #ghkcu #peptidos #piel #colageno #bienestar #parati
 
-### Para pauta (TikTok Ads e Instagram Ads)
-
-Al bajar de peso no solo se pierde grasa. Le cuento qué más se pierde y cómo apoyar al cuerpo para que la piel acompañe el cambio. Si quiere orientación, escríbame.
-
-#piel #colageno #bienestar #saludpreventiva #educacion
-
-> Para pautar: quitar "GHK-Cu" del texto en pantalla de las escenas 4 y 5 (dejar "Un péptido de cobre") y no usar las palabras "certificado" ni "producto" en pantalla. El audio puede quedar igual.
-
 ---
 
-## 5. NOTAS DE CUMPLIMIENTO
+## 5. POR QUÉ CUMPLE LAS NORMAS
 
-- No se menciona vía de aplicación, dosis, ni marca.
-- No se nombra ningún compuesto para bajar de peso. "Con cualquier método" cubre todos los casos sin entrar en medicamentos.
-- Las afirmaciones van como "se asocia", "en mi experiencia", "ayuda a". Nunca "cura", "trata", "elimina" ni "garantiza".
-- Se dice explícitamente que no reemplaza alimentación, entrenamiento ni hidratación. Eso es lo que Instagram y TikTok piden en contenido de bienestar.
-- El llamado a la acción es orientación, no venta.
+- Los "12 kilos" son el mensaje de otra persona, no una promesa ni un resultado del producto.
+- No se menciona vía de aplicación, dosis ni marca.
+- No se nombra ningún compuesto para bajar de peso.
+- Afirmaciones como "se asocia", "en mi caso", "ayuda". Nunca "cura", "trata" ni "garantiza".
+- Lo básico (proteína, fuerza, hidratación) va antes del péptido y se dice que sin eso no funciona.
+- No hay venta, envíos ni "escríbame".
