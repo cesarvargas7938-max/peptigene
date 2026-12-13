@@ -559,6 +559,14 @@ const REGLAS_MEDICAMENTOS: ReglaMed[] = [
     detalle: "El retraso del vaciamiento gástrico puede alterar sus niveles. Requiere monitoreo.",
   },
   {
+    patron: /\b(pregabalina|gabapentina|lyrica|neurontin)\b/,
+    nivel: "info",
+    codigo: "MED_GABAPENTINOIDE",
+    titulo: "Usa pregabalina o gabapentina",
+    detalle:
+      "Sin interacción con el péptido, pero aumenta el apetito, retiene líquidos y puede subir el peso, y produce somnolencia y mareo que se suman a los del inicio del tratamiento. Registrar dosis, indicación y médico que la formula; evitar alcohol; no suspender de golpe. Si el dolor mejora al bajar de peso, quien la formula decide reducirla.",
+  },
+  {
     patron: /\b(empagliflozina|dapagliflozina|canagliflozina|jardiance|forxiga|invokana|xigduo|synjardy|glifloz)/,
     nivel: "precaucion",
     codigo: "MED_SGLT2",
