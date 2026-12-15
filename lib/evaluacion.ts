@@ -100,7 +100,10 @@ export type Veredicto = "APTO" | "REQUIERE_EVALUACION" | "NO_APTO";
 // Pérdida de peso: indicación estándar (IMC ≥ 30, o ≥ 27 con comorbilidad).
 // Recomposición corporal: IMC por debajo de ese criterio; se es flexible con el
 // peso y el objetivo es perder grasa conservando o ganando músculo.
-export type Modalidad = "perdida_peso" | "recomposicion";
+// perdida_peso: cumple la indicación estándar (IMC ≥ 30, o ≥ 27 con comorbilidad).
+// sobrepeso: IMC 27–29.9 sin comorbilidad → plan intermedio (máximo 7.5 mg).
+// recomposicion: IMC < 27 sin comorbilidad → plan conservador (máximo 5 mg).
+export type Modalidad = "perdida_peso" | "sobrepeso" | "recomposicion";
 
 export type PlanDosis = {
   dosisInicialMg: number;
@@ -1026,7 +1029,8 @@ export function evaluar(r: Respuestas): Resultado {
   // contrario, recomposición corporal (flexible con el peso).
   const cumpleIndicacion =
     antro.imc !== null && (antro.imc >= 30 || (antro.imc >= 27 && comorbilidadesIndicacion.length > 0));
-  const modalidad: Modalidad = antro.imc === null || cumpleIndicacion ? "perdida_peso" : "recomposicion";
+  const modalidad: Modalidad =
+    antro.imc === null || cumpleIndicacion ? "perdida_peso" : antro.imc >= 27 ? "sobrepeso" : "recomposicion";
 
   if (cumpleIndicacion && antro.imc !== null) {
     h.push({
@@ -1037,6 +1041,14 @@ export function evaluar(r: Respuestas): Resultado {
         comorbilidadesIndicacion.length > 0
           ? `Comorbilidades asociadas: ${comorbilidadesIndicacion.join(", ")}.`
           : "Obesidad por IMC, sin comorbilidades reportadas.",
+    });
+  } else if (modalidad === "sobrepeso" && antro.imc !== null) {
+    h.push({
+      nivel: "info",
+      codigo: "INFO_SOBREPESO",
+      titulo: `IMC ${antro.imc} (${antro.categoriaImc}) sin comorbilidad: plan intermedio de sobrepeso`,
+      detalle:
+        "Está a menos de 3 puntos del criterio estándar (IMC ≥ 30, o ≥ 27 con comorbilidad). Se maneja con un plan intermedio: hasta 7.5 mg, déficit moderado de 400 kcal, proteína 1.6 g/kg y fuerza obligatoria. Pasa a pérdida de peso completa si la cintura (> 88 cm mujeres, > 102 cm hombres), la presión arterial o el perfil metabólico muestran una comorbilidad. Uso fuera de indicación: consentimiento informado.",
     });
   } else if (modalidad === "recomposicion" && antro.imc !== null) {
     h.push({
@@ -1132,11 +1144,21 @@ export function evaluar(r: Respuestas): Resultado {
       ? `${nombre} NO es candidata al tratamiento con ${nombreTratamiento(r.tratamiento)} por contraindicación.`
       : veredicto === "REQUIERE_EVALUACION"
         ? `${nombre} podría ser candidata a ${nombreTratamiento(r.tratamiento)}, pero requiere evaluación médica antes de iniciar.`
-        : `${nombre} es candidata al tratamiento con ${nombreTratamiento(r.tratamiento)}${modalidad === "recomposicion" ? " en modalidad recomposición corporal" : ""}. Dosis inicial sugerida: ${plan?.dosisInicialMg} mg semanal.`;
+        : `${nombre} es candidata al tratamiento con ${nombreTratamiento(r.tratamiento)}${modalidad === "recomposicion" ? " en modalidad recomposición corporal" : modalidad === "sobrepeso" ? " en modalidad sobrepeso sin comorbilidad (plan intermedio)" : ""}. Dosis inicial sugerida: ${plan?.dosisInicialMg} mg semanal.`;
 
   const estiloVida = veredicto === "NO_APTO" ? null : planEstiloVida(r, labs, modalidad);
 
   return { veredicto, resumen, hallazgos: h, antropometria: antro, laboratorios: labs, modalidad, plan, estiloVida, camposFaltantes: faltantes };
+}
+
+const ETIQUETA_MODALIDAD: Record<Modalidad, string> = {
+  perdida_peso: "",
+  sobrepeso: " · Modalidad: sobrepeso sin comorbilidad (plan intermedio, máximo 7.5 mg)",
+  recomposicion: " · Modalidad: recomposición corporal",
+};
+
+export function nombreModalidad(m: Modalidad): string {
+  return m === "sobrepeso" ? "Sobrepeso sin comorbilidad" : m === "recomposicion" ? "Recomposición corporal" : "Pérdida de peso";
 }
 
 export function nombreTratamiento(t: Tratamiento): string {
@@ -1146,6 +1168,26 @@ export function nombreTratamiento(t: Tratamiento): string {
 // Esquema de dosis. Afinar aquí si cambia el protocolo de la clínica.
 export function planDosis(t: Tratamiento, veredicto: Veredicto, modalidad: Modalidad = "perdida_peso"): PlanDosis {
   const condicionado = veredicto === "REQUIERE_EVALUACION";
+  if (modalidad === "sobrepeso") {
+    const sob: PlanDosis = {
+      dosisInicialMg: 2.5,
+      via: "Subcutánea (abdomen, muslo o brazo; rotar sitio)",
+      frecuencia: "Una vez por semana, el mismo día",
+      duracionInicialSemanas: 4,
+      escalado:
+        "Sobrepeso sin comorbilidad: 2.5 mg por 4 semanas; subir a 5 mg si tolera bien y la respuesta es insuficiente; 7.5 mg solo si la pérdida se estanca con buena adherencia. No superar 7.5 mg; si aparece una comorbilidad o la cintura supera el umbral, escalar como pérdida de peso.",
+      dosisMaximaMg: 7.5,
+      notas: [
+        "Objetivo: perder grasa conservando músculo, a ritmo moderado (0.35–0.7 % del peso por semana).",
+        "Ciclo de 12–16 semanas y reevaluar por peso, cintura, fotos y registro de cargas antes de continuar.",
+        "Proteína ≥ 1.6 g/kg/día y entrenamiento de fuerza 3 veces por semana son condición del tratamiento.",
+        "Suspender y consultar ante dolor abdominal intenso persistente, vómito incoercible o ictericia.",
+        "Uso fuera de indicación: consentimiento informado firmado y aval del médico tratante.",
+      ],
+    };
+    if (condicionado) sob.notas.unshift("Plan condicionado: iniciar solo después de resolver las precauciones señaladas y con aval médico.");
+    return sob;
+  }
   if (modalidad === "recomposicion") {
     const rec: PlanDosis = {
       dosisInicialMg: 2.5,
@@ -1208,7 +1250,7 @@ export function resumenTexto(r: Respuestas, res: Resultado): string {
       `Edad ${r.edad ?? "?"} · Peso ${r.pesoKg ?? "?"} kg · Estatura ${r.estaturaCm ?? "?"} cm · IMC ${res.antropometria.imc ?? "?"} (${res.antropometria.categoriaImc})`,
     );
   }
-  lineas.push(`Resultado: ${etiqueta[res.veredicto]}${res.modalidad === "recomposicion" ? " · Modalidad: recomposición corporal" : ""}`);
+  lineas.push(`Resultado: ${etiqueta[res.veredicto]}${ETIQUETA_MODALIDAD[res.modalidad]}`);
   lineas.push("");
   const porNivel = (n: Nivel) => res.hallazgos.filter((x) => x.nivel === n);
   const ci = porNivel("contraindicacion");

@@ -61,6 +61,7 @@ export function tmbMifflin(pesoKg: number, estaturaCm: number, edad: number, sex
 export function planEstiloVida(r: Respuestas, labs: Laboratorio[], modalidad: Modalidad = "perdida_peso"): PlanEstiloVida | null {
   if (!r.pesoKg || !r.estaturaCm) return null;
   const recomp = modalidad === "recomposicion";
+  const sobrepeso = modalidad === "sobrepeso";
 
   const supuestos: string[] = [];
   const edad = r.edad ?? 35;
@@ -84,9 +85,12 @@ export function planEstiloVida(r: Respuestas, labs: Laboratorio[], modalidad: Mo
   const minimoSeguro = sexo === "femenino" ? 1200 : 1500;
   // Déficit del 20–25 % del gasto total, acotado a 500–750 kcal.
   // En recomposición el déficit es suave (15 %, 250–400 kcal) para no perder músculo.
+  // En sobrepeso sin comorbilidad el déficit es moderado (400 kcal).
   let deficit = recomp
     ? Math.min(400, Math.max(250, Math.round(get * 0.15)))
-    : Math.min(750, Math.max(500, Math.round(get * 0.22)));
+    : sobrepeso
+      ? 400
+      : Math.min(750, Math.max(500, Math.round(get * 0.22)));
   let objetivo = r10(get - deficit);
   if (objetivo < minimoSeguro) {
     objetivo = minimoSeguro;
@@ -97,7 +101,7 @@ export function planEstiloVida(r: Respuestas, labs: Laboratorio[], modalidad: Mo
   // Proteína sobre peso actual; con obesidad se usa 1.2–1.6 g/kg acotado por
   // el peso correspondiente a IMC 25 × 2 g/kg para no sobreestimar.
   const renal = com.has("renal") || (lab("tfg") !== undefined && lab("tfg")!.valor < 60);
-  const proteinaPorKg = renal ? 0.9 : recomp ? 1.8 : imc >= 35 ? 1.3 : 1.5;
+  const proteinaPorKg = renal ? 0.9 : recomp ? 1.8 : sobrepeso ? 1.6 : imc >= 35 ? 1.3 : 1.5;
   const pesoImc25 = 25 * Math.pow(estatura / 100, 2);
   let proteinaG = Math.round(Math.min(peso * proteinaPorKg, pesoImc25 * 2));
   if (renal) proteinaG = Math.round(peso * proteinaPorKg);
@@ -157,6 +161,7 @@ export function planEstiloVida(r: Respuestas, labs: Laboratorio[], modalidad: Mo
   const pasos = nivel === "no" ? "Meta de pasos: empezar en 5 000/día y subir 500 cada semana hasta 8 000–10 000." : "Meta de pasos: 8 000–10 000/día además del entrenamiento.";
   const ejercicioPautas = [
     ...(recomp ? ["En recomposición la fuerza es el tratamiento principal: 3 sesiones/semana con carga progresiva, aunque el nivel actual sea bajo (empezar con 2 y subir a 3 en el mes 2)."] : []),
+    ...(sobrepeso ? ["Con sobrepeso sin comorbilidad y dosis moderada, la fuerza decide el resultado: 3 sesiones/semana con carga progresiva desde el mes 2 (empezar con 2 si el nivel actual es bajo)."] : []),
     "La fuerza es innegociable: con los agonistas GLP-1 hasta un 25–40 % del peso perdido puede ser músculo si no se entrena ni se come proteína suficiente.",
     "Caminar 10–15 min después de las comidas principales reduce el pico de glucosa y mejora la digestión.",
     "Entrenar con el estómago poco lleno (1.5–2 h después de comer) para evitar náuseas; hidratarse antes y después.",
@@ -165,8 +170,8 @@ export function planEstiloVida(r: Respuestas, labs: Laboratorio[], modalidad: Mo
   ];
 
   // --- Ritmo esperado ---------------------------------------------------
-  const kgSemanaMin = r1(peso * (recomp ? 0.0025 : 0.005));
-  const kgSemanaMax = r1(peso * (recomp ? 0.005 : 0.01));
+  const kgSemanaMin = r1(peso * (recomp ? 0.0025 : sobrepeso ? 0.0035 : 0.005));
+  const kgSemanaMax = r1(peso * (recomp ? 0.005 : sobrepeso ? 0.007 : 0.01));
   const kgMeta = r.pesoIdealKg ? r1(peso - r.pesoIdealKg) : null;
   const semanas = kgMeta && kgMeta > 0 ? Math.round(kgMeta / ((kgSemanaMin + kgSemanaMax) / 2)) : null;
 
@@ -236,6 +241,11 @@ export function planEstiloVida(r: Respuestas, labs: Laboratorio[], modalidad: Mo
   if (ajustes.length === 0) {
     ajustes.push("Sin alteraciones metabólicas reportadas: aplicar el plan general. Pedir perfil metabólico basal (glucosa, HbA1c, lípidos, TSH, lipasa) si aún no se tiene.");
   }
+  if (sobrepeso) {
+    ajustes.unshift(
+      "Sobrepeso sin comorbilidad (plan intermedio): déficit moderado de 400 kcal, proteína 1.6 g/kg, fuerza 3 veces por semana. Dosis hasta 7.5 mg. Si la cintura o el perfil metabólico muestran una comorbilidad, el plan pasa a pérdida de peso completa; si el peso cae más de 1 % por semana o baja la fuerza, subir calorías y no escalar.",
+    );
+  }
   if (recomp) {
     ajustes.unshift(
       "Recomposición corporal: el objetivo es cambiar la composición, no el peso. Proteína 1.8 g/kg, déficit suave, fuerza 3 veces por semana con carga progresiva. Si la fuerza baja o el peso cae más de 0.5 % por semana, subir calorías. Medir cintura, fotos y, si es posible, composición corporal (bioimpedancia) cada 4 semanas.",
@@ -245,7 +255,7 @@ export function planEstiloVida(r: Respuestas, labs: Laboratorio[], modalidad: Mo
 
   // --- Seguimiento ------------------------------------------------------
   const seguimiento = [...seguimientoExtra,
-    `Ritmo saludable: ${kgSemanaMin}–${kgSemanaMax} kg por semana (${recomp ? "0.25–0.5" : "0.5–1"} % del peso).${kgMeta && semanas ? ` Para bajar ${kgMeta} kg: aproximadamente ${semanas} semanas (${Math.round(semanas / 4.3)} meses).` : ""}`,
+    `Ritmo saludable: ${kgSemanaMin}–${kgSemanaMax} kg por semana (${recomp ? "0.25–0.5" : sobrepeso ? "0.35–0.7" : "0.5–1"} % del peso).${kgMeta && semanas ? ` Para bajar ${kgMeta} kg: aproximadamente ${semanas} semanas (${Math.round(semanas / 4.3)} meses).` : ""}`,
     "Pesarse 1 vez por semana, mismo día, en ayunas. Medir cintura cada 2 semanas. Fotos cada 4 semanas.",
     "Si la pérdida supera 1.5 % del peso por semana durante 2 semanas seguidas: subir calorías y proteína; se está perdiendo músculo.",
     "Si no hay cambio en 4 semanas con buena adherencia: revisar porciones y considerar aumento de dosis con el médico.",

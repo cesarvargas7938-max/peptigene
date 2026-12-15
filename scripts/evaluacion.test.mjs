@@ -120,14 +120,22 @@ test("modalidad: pérdida de peso con indicación estándar, recomposición sin 
   assert.equal(obeso.modalidad, "perdida_peso");
   assert.equal(obeso.plan.dosisMaximaMg, 15);
 
-  const sinCom = evaluar({ ...base, pesoKg: 86 }); // IMC 28.1 sin comorbilidad
+  const sinCom = evaluar({ ...base, pesoKg: 86 }); // IMC 28.1 sin comorbilidad → plan intermedio
   assert.equal(sinCom.veredicto, "APTO");
-  assert.equal(sinCom.modalidad, "recomposicion");
-  assert.ok(codigos(sinCom).includes("INFO_RECOMPOSICION"));
-  assert.equal(sinCom.plan.dosisMaximaMg, 5);
-  assert.equal(sinCom.estiloVida.macros.proteinaGporKg, 1.8);
-  assert.ok(sinCom.estiloVida.metabolismo.deficitKcal <= 400);
-  assert.ok(sinCom.resumen.includes("recomposición"));
+  assert.equal(sinCom.modalidad, "sobrepeso");
+  assert.ok(codigos(sinCom).includes("INFO_SOBREPESO"));
+  assert.equal(sinCom.plan.dosisMaximaMg, 7.5);
+  assert.equal(sinCom.estiloVida.macros.proteinaGporKg, 1.6);
+  assert.equal(sinCom.estiloVida.metabolismo.deficitKcal, 400);
+  assert.ok(sinCom.resumen.includes("sobrepeso"));
+
+  const recomp = evaluar({ ...base, pesoKg: 80, pesoIdealKg: 72 }); // IMC 26.1 sin comorbilidad → recomposición
+  assert.equal(recomp.modalidad, "recomposicion");
+  assert.ok(codigos(recomp).includes("INFO_RECOMPOSICION"));
+  assert.equal(recomp.plan.dosisMaximaMg, 5);
+  assert.equal(recomp.estiloVida.macros.proteinaGporKg, 1.8);
+  assert.ok(recomp.estiloVida.metabolismo.deficitKcal <= 400);
+  assert.ok(recomp.resumen.includes("recomposición"));
 
   const conCheckbox = evaluar({ ...base, pesoKg: 86, comorbilidades: ["hipertension"] });
   assert.equal(conCheckbox.modalidad, "perdida_peso");
