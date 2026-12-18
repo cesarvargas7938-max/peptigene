@@ -1092,7 +1092,18 @@ export function evaluar(r: Respuestas): Resultado {
       detalle: "Interfiere con los exámenes de tiroides (TSH falsamente baja, T4 falsamente alta). Suspenderla 5–7 días antes de cualquier laboratorio.",
     });
   }
-  if (sup && !/^(no|ninguno|ninguna|nada)\.?$/.test(sup)) {
+  const PATRON_QUEMADOR = /\b(quemador|quemadores|termogenic|termogenico|fat burner|hydroxycut|lipo ?6|oxyelite|animal cuts|sinefrina|yohimbina|efedr|cafeina anhidra|pre ?entreno|pre ?workout|c4\b)/;
+  const quemador = PATRON_QUEMADOR.test(sup) || PATRON_QUEMADOR.test(normalizar(r.medicamentos));
+  if (quemador) {
+    h.push({
+      nivel: "info",
+      codigo: "INFO_QUEMADOR",
+      titulo: "Toma quemador de grasa, termogénico o preentreno",
+      detalle:
+        "Suspenderlo antes de la primera dosis y no retomarlo durante el tratamiento. Son estimulantes (cafeína en dosis altas, sinefrina, yohimbina) que suben el pulso y la presión, deshidratan y quitan el apetito; sumados al péptido aumentan palpitaciones, náuseas, ansiedad e insomnio. Varios productos informales contienen sibutramina u hormona tiroidea no declaradas. El péptido hace lo que el quemador prometía.",
+    });
+  }
+  if (sup && !/^(no|ninguno|ninguna|nada)\.?$/.test(sup) && !quemador) {
     h.push({
       nivel: "info",
       codigo: "INFO_SUPLEMENTOS",

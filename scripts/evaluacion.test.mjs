@@ -287,6 +287,13 @@ test("vesícula con cálculos sin operar es precaución aunque el texto diga 'op
   assert.ok(codigos(op).includes("INFO_COLECISTECTOMIA"));
 });
 
+test("quemador de grasa es info con indicación de suspender", () => {
+  const res = evaluar({ ...base, suplementos: "quemadores para el gym" });
+  assert.ok(codigos(res).includes("INFO_QUEMADOR"));
+  assert.ok(!codigos(res).includes("INFO_SUPLEMENTOS"));
+  assert.equal(res.veredicto, "APTO");
+});
+
 test("pregabalina es info, no precaución", () => {
   const res = evaluar({ ...base, medicamentos: "pregabalina 75 mg y acetaminofén" });
   assert.ok(codigos(res).includes("MED_GABAPENTINOIDE"));
