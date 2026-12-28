@@ -287,6 +287,12 @@ test("vesícula con cálculos sin operar es precaución aunque el texto diga 'op
   assert.ok(codigos(op).includes("INFO_COLECISTECTOMIA"));
 });
 
+test("'le quitaron la vesícula' cuenta como colecistectomía", () => {
+  const res = evaluar({ ...base, vesicula: "si", vesiculaDetalle: "Cálculos y le quitaron la vesícula" });
+  assert.ok(codigos(res).includes("INFO_COLECISTECTOMIA"));
+  assert.ok(!codigos(res).includes("PR_VESICULA"));
+});
+
 test("quemador de grasa es info con indicación de suspender", () => {
   const res = evaluar({ ...base, suplementos: "quemadores para el gym" });
   assert.ok(codigos(res).includes("INFO_QUEMADOR"));
